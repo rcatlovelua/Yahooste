@@ -3,6 +3,7 @@ package com.yahoostee.client;
 import net.fabricmc.api.ClientModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 
 public class YahoosteeClient implements ClientModInitializer {
     public static final String MOD_ID = "yahoostee";
@@ -10,6 +11,8 @@ public class YahoosteeClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Yahoostee Client (yahoo paste) Initialized!");
+        LOGGER.info("Yahoostee 1.2 (Build 120) Initialized!");
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, minecraftClient) ->
+                YahoosteeUpdateService.check(minecraftClient));
     }
 }
