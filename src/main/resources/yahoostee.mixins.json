@@ -3,7 +3,7 @@
   "package": "com.yahoostee.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "ChatScreenMixin"
+    "ChatScreenMixin", "PanelButtonFocusMixin"
   ],
   "injectors": {
     "defaultRequire": 1
