@@ -46,7 +46,7 @@ public class YahoosteePanel {
     // =========================================================
 
     public static boolean isPanelWidgetFocused(
-            net.minecraft.client.gui.screen.Screen screen
+            net.minecraft.client.gui.screens.Screen screen
     ) {
         var focused = screen.getFocused();
 
@@ -69,7 +69,7 @@ public class YahoosteePanel {
 
     private static Path getMacrosPath() {
         return Minecraft.getInstance()
-                .runDirectory
+                .gameDirectory
                 .toPath()
                 .resolve("yahoostee_macros.txt");
     }
@@ -169,7 +169,7 @@ public class YahoosteePanel {
                 );
             }
 
-            Files.write(
+            Files.insertText(
                     getMacrosPath(),
                     lines
             );
@@ -205,9 +205,9 @@ public class YahoosteePanel {
     ) {
 
         String currentChat =
-                chatField.getComponent();
+                chatField.getValue();
 
-        Minecraft.getInstance().gui.setScreen(
+        Minecraft.getInstance().gui.setScreenAndShow(
                         new ChatScreen(
                                 currentChat,
                                 false
@@ -229,7 +229,7 @@ public class YahoosteePanel {
     Button button = Button.builder(
             text,
             btn -> action.run()
-    ).dimensions(
+    ).bounds(
             x,
             y,
             width,
@@ -287,7 +287,7 @@ public class YahoosteePanel {
         EditBox customComponentField =
                 new EditBox(
                         Minecraft.getInstance()
-                                .textRenderer,
+                                .font,
                         x + SPACING,
                         currentY,
                         elemWidth,
@@ -297,11 +297,11 @@ public class YahoosteePanel {
 
         customComponentField.setMaxLength(256);
 
-        customComponentField.setPlaceholder(
+        customComponentField.setHint(
                 Component.translatable("yahoostee.ui.custom_text")
         );
 
-        customComponentField.setComponent(
+        customComponentField.setValue(
                 currentCustomComponent
         );
 
@@ -323,7 +323,7 @@ public class YahoosteePanel {
         EditBox coordsComponentField =
                 new EditBox(
                         Minecraft.getInstance()
-                                .textRenderer,
+                                .font,
                         x + SPACING,
                         currentY,
                         elemWidth,
@@ -333,11 +333,11 @@ public class YahoosteePanel {
 
         coordsComponentField.setMaxLength(100);
 
-        coordsComponentField.setPlaceholder(
+        coordsComponentField.setHint(
                 Component.translatable("yahoostee.ui.coords_to_send")
         );
 
-        coordsComponentField.setComponent(
+        coordsComponentField.setValue(
                 savedCoords
         );
 
@@ -368,7 +368,7 @@ public class YahoosteePanel {
                                     getCoords(true);
 
                             coordsComponentField
-                                    .setComponent(coords);
+                                    .setValue(coords);
 
                             saveCoords(coords);
                         }
@@ -391,12 +391,12 @@ public class YahoosteePanel {
                         () -> {
 
                             if (!coordsComponentField
-                                    .getComponent()
+                                    .getValue()
                                     .isEmpty()) {
 
                                 chatField.insertText(
                                         coordsComponentField
-                                                .getComponent()
+                                                .getValue()
                                 );
                             }
                         }
@@ -417,7 +417,7 @@ public class YahoosteePanel {
                         buttonWidth,
                         () -> {
 
-                            chatField.write(
+                            chatField.insertText(
                                     getCoords(false)
                             );
                         }
@@ -440,12 +440,12 @@ public class YahoosteePanel {
                         () -> {
 
                             if (!customComponentField
-                                    .getComponent()
+                                    .getValue()
                                     .isEmpty()) {
 
-                                chatField.write(
+                                chatField.insertText(
                                         customComponentField
-                                                .getComponent()
+                                                .getValue()
                                 );
                             }
                         }
@@ -496,7 +496,7 @@ public class YahoosteePanel {
 
                             String payload =
                                     customComponentField
-                                            .getComponent();
+                                            .getValue();
 
                             if (payload.isEmpty()) {
                                 payload = Component.translatable("yahoostee.ui.empty").getString();
@@ -732,7 +732,7 @@ public class YahoosteePanel {
                 Minecraft.getInstance();
 
         if (client.player == null
-                || client.world == null) {
+                || client.level == null) {
 
             return "0 0 0";
         }
@@ -831,7 +831,7 @@ public class YahoosteePanel {
 
                 case PASTE_TEXT:
 
-                    chatField.write(
+                    chatField.insertText(
                             payload
                     );
 
@@ -841,7 +841,7 @@ public class YahoosteePanel {
 
                     if (!savedCoords.isEmpty()) {
 
-                        chatField.write(
+                        chatField.insertText(
                                 savedCoords
                         );
                     }
@@ -850,7 +850,7 @@ public class YahoosteePanel {
 
                 case PASTE_POS:
 
-                    chatField.write(
+                    chatField.insertText(
                             getCoords(false)
                     );
 
