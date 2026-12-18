@@ -59,8 +59,12 @@ public class YahoosteePanel {
                 && panelWidgets.contains(widget);
     }
     public static boolean isPanelWidget(AbstractWidget widget) {
-    return panelWidgets.contains(widget);
-}
+        return panelWidgets.contains(widget);
+    }
+
+    public static boolean isPanelButton(AbstractWidget widget) {
+        return panelButtons.contains(widget);
+    }
     // =========================================================
     // ФАЙЛЫ
     // =========================================================
