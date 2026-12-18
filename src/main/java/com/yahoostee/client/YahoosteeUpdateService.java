@@ -39,7 +39,7 @@ public final class YahoosteeUpdateService {
     private static HttpRequest request(URI uri) {
         return HttpRequest.newBuilder(uri)
                 .timeout(Duration.ofSeconds(8))
-                .header("User-Agent", "Yahoostee/1.2 (Minecraft client)")
+                .header("User-Agent", "Yahoostee/1.2-mc26.2 (Minecraft client)")
                 .header("Accept", "text/plain, text/*;q=0.9, */*;q=0.1")
                 .GET()
                 .build();
