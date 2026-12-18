@@ -61,9 +61,7 @@ public final class YahoosteeUpdateService {
 
                     if (latest > CURRENT_BUILD) {
                         client.execute(() -> send(client,
-                                "§e[Yahoostee] Доступна новая версия! §fBuild "
-                                        + latest + " §7(у тебя " + CURRENT_BUILD + ")"
-                                        + " — wondayss.fun/yahoostee"));
+                                Text.translatable("yahoostee.message.update_available", latest, CURRENT_BUILD).getString()));
                     }
                 })
                 .exceptionally(error -> {
@@ -82,7 +80,7 @@ public final class YahoosteeUpdateService {
                     lastAnnouncement = body;
                     client.execute(() -> {
                         if (client.player == null) return;
-                        send(client, "§6[Yahoostee] §eОбъявление Wondayss:");
+                        send(client, Text.translatable("yahoostee.message.announcement").getString());
                         for (String line : body.split("\\R")) {
                             String trimmed = line.trim();
                             if (!trimmed.isEmpty()) {
