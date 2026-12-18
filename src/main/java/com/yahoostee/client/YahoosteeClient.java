@@ -11,7 +11,7 @@ public class YahoosteeClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Yahoostee 1.2 (Build 120) Initialized!");
+        LOGGER.info("Yahoostee 1.2-mc26.2 (Build 26200) Initialized!");
         ClientPlayConnectionEvents.JOIN.register((handler, sender, minecraftClient) ->
                 YahoosteeUpdateService.check(minecraftClient));
     }
