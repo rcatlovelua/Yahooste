@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
  * is intentionally treated as "no announcement".
  */
 public final class YahoosteeUpdateService {
-    private static final int CURRENT_BUILD = 120;
+    private static final int CURRENT_BUILD = YahoosteeVersion.BUILD;
     private static final URI LAST_BUILD = URI.create("https://wondayss.fun/yahoostee/lastbuild");
     private static final URI ANNOUNCEMENTS = URI.create("https://wondayss.fun/yahoostee/announcements");
     private static final HttpClient HTTP = HttpClient.newBuilder()
