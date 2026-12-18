@@ -5,6 +5,7 @@ on:
     branches:
       - fabric
       - release/1.2
+      - port/minecraft-26.2
   pull_request:
     branches:
       - fabric
@@ -26,7 +27,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: gradle
 
       - name: Make Gradle wrapper executable
@@ -38,7 +39,7 @@ jobs:
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Yahoostee-build
-          path: build/libs/yahoostee-1.2.jar
+          name: Yahoostee-1.2-Minecraft-26.2
+          path: build/libs/yahoostee-1.2-mc26.2.jar
           if-no-files-found: error
           retention-days: 30
