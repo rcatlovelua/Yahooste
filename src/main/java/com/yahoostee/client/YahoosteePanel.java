@@ -251,7 +251,7 @@ public class YahoosteePanel {
             ChatScreen screen,
             int screenWidth,
             int screenHeight,
-            Consumer<net.minecraft.client.gui.Drawable> widgetAdder,
+            Consumer<ClickableWidget> widgetAdder,
             TextFieldWidget chatField
     ) {
 
