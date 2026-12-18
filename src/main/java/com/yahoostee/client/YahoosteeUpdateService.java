@@ -1,7 +1,7 @@
 package com.yahoostee.client;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.text.Text;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -30,7 +30,7 @@ public final class YahoosteeUpdateService {
 
     private YahoosteeUpdateService() {}
 
-    public static void check(MinecraftClient client) {
+    public static void check(Minecraft client) {
         if (client == null) return;
         checkBuild(client);
         checkAnnouncements(client);
@@ -61,7 +61,7 @@ public final class YahoosteeUpdateService {
 
                     if (latest > CURRENT_BUILD) {
                         client.execute(() -> send(client,
-                                Text.translatable("yahoostee.message.update_available", latest, CURRENT_BUILD).getString()));
+                                Component.translatable("yahoostee.message.update_available", latest, CURRENT_BUILD).getString()));
                     }
                 })
                 .exceptionally(error -> {
@@ -80,7 +80,7 @@ public final class YahoosteeUpdateService {
                     lastAnnouncement = body;
                     client.execute(() -> {
                         if (client.player == null) return;
-                        send(client, Text.translatable("yahoostee.message.announcement").getString());
+                        send(client, Component.translatable("yahoostee.message.announcement").getString());
                         for (String line : body.split("\\R")) {
                             String trimmed = line.trim();
                             if (!trimmed.isEmpty()) {
@@ -98,7 +98,7 @@ public final class YahoosteeUpdateService {
 
     private static void send(MinecraftClient client, String message) {
         if (client.player != null) {
-            client.player.sendMessage(Text.literal(message), false);
+            client.player.displayClientMessage(Component.literal(message), false);
         }
     }
 }
