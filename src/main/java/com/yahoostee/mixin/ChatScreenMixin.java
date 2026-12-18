@@ -28,7 +28,7 @@ public abstract class ChatScreenMixin extends Screen {
                 (ChatScreen) (Object) this,
                 this.width,
                 this.height,
-                this::addDrawable,
+                this::addDrawableChild,
                 this.chatField
         );
 
