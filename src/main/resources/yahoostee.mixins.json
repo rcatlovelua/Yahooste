@@ -1,10 +1,8 @@
 {
   "required": true,
   "package": "com.yahoostee.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "client": [
-    "ChatScreenMixin"
-  ],
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ChatScreenMixin"],
   "injectors": {
     "defaultRequire": 1
   }
