@@ -1,7 +1,7 @@
 package com.yahoostee.mixin;
 
 import com.yahoostee.client.YahoosteePanel;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractorExtractor;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.components.EditBox;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ChatScreenMixin extends Screen {
 
     @Shadow
-    protected EditBox chatField;
+    protected EditBox input;
 
     protected ChatScreenMixin(Component title) {
         super(title);
@@ -28,16 +28,16 @@ public abstract class ChatScreenMixin extends Screen {
                 (ChatScreen) (Object) this,
                 this.width,
                 this.height,
-                this::addDrawableChild,
-                this.chatField
+                this::addRenderableWidget,
+                this.input
         );
 
-        this.setFocused(this.chatField);
+        this.setFocused(this.input);
     }
 
-    @Inject(method = "render", at = @At("HEAD"))
+    @Inject(method = "extractRenderState", at = @At("HEAD"))
     private void onRender(
-            GuiGraphics context,
+            GuiGraphicsExtractor context,
             int mouseX,
             int mouseY,
             float delta,
