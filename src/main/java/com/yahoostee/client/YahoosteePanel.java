@@ -221,14 +221,14 @@ public class YahoosteePanel {
     // =========================================================
 
     private static ButtonWidget createButton(
-        String text,
+        Text text,
         int x,
         int y,
         int width,
         Runnable action
 ) {
     ButtonWidget button = ButtonWidget.builder(
-            Text.literal(text),
+            text,
             btn -> action.run()
     ).dimensions(
             x,
@@ -300,7 +300,7 @@ public class YahoosteePanel {
 
         customTextField.setPlaceholder(
                 Text.literal(
-                        "Кастомный текст..."
+                        Text.translatable("yahoostee.ui.custom_text")
                 )
         );
 
@@ -338,7 +338,7 @@ public class YahoosteePanel {
 
         coordsTextField.setPlaceholder(
                 Text.literal(
-                        "Координаты для отправки..."
+                        Text.translatable("yahoostee.ui.coords_to_send")
                 )
         );
 
@@ -363,7 +363,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        "Записать позицию",
+                        Text.translatable("yahoostee.ui.save_position"),
                         x + SPACING,
                         currentY,
                         elemWidth,
@@ -389,7 +389,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        "Вставить коорд.",
+                        Text.translatable("yahoostee.ui.paste_saved_coords"),
                         x + SPACING,
                         currentY,
                         buttonWidth,
@@ -414,7 +414,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        "Вставить позицию",
+                        Text.translatable("yahoostee.ui.paste_position"),
                         x + SPACING
                                 + buttonWidth
                                 + SPACING,
@@ -438,7 +438,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        "Вставить текст из поля",
+                        Text.translatable("yahoostee.ui.paste_text_from_field"),
                         x + SPACING,
                         currentY,
                         elemWidth,
@@ -466,7 +466,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        "═══════ Макросы ═══════",
+                        Text.translatable("yahoostee.ui.macros"),
                         x + SPACING,
                         currentY,
                         elemWidth,
@@ -488,7 +488,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        "📝 Текст",
+                        Text.translatable("yahoostee.ui.macro_text"),
                         x + SPACING,
                         currentY,
                         macroBtnWidth,
@@ -504,7 +504,7 @@ public class YahoosteePanel {
                                             .getText();
 
                             if (payload.isEmpty()) {
-                                payload = "Пусто";
+                                payload = Text.translatable("yahoostee.ui.empty").getString();
                             }
 
                             customButtons.add(
@@ -527,7 +527,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        "📌 Коорд.",
+                        Text.translatable("yahoostee.ui.macro_coords"),
                         x + SPACING
                                 + macroBtnWidth
                                 + SPACING,
@@ -560,7 +560,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        "📍 Позиция",
+                        Text.translatable("yahoostee.ui.macro_position"),
                         x + SPACING
                                 + (macroBtnWidth
                                 + SPACING) * 2,
@@ -607,7 +607,7 @@ public class YahoosteePanel {
 
             widgetAdder.accept(
                     createButton(
-                            cb.getLabel(),
+                            Text.literal(cb.getLabel()),
                             x + SPACING,
                             currentY,
                             elemWidth - 24,
@@ -619,7 +619,7 @@ public class YahoosteePanel {
 
             widgetAdder.accept(
                     createButton(
-                            "✕",
+                            Text.literal("✕"),
                             x + SPACING
                                     + elemWidth
                                     - 24,
@@ -776,11 +776,11 @@ public class YahoosteePanel {
         ),
 
         PASTE_COORDS(
-                "Вставить коорд."
+                Text.translatable("yahoostee.ui.paste_saved_coords")
         ),
 
         PASTE_POS(
-                "Вставить позицию"
+                Text.translatable("yahoostee.ui.paste_position")
         );
 
         final String displayName;
@@ -816,16 +816,16 @@ public class YahoosteePanel {
                             + "...";
                 }
 
-                return "📝 " + t;
+                return Text.translatable("yahoostee.ui.macro_text_label", t).getString();
             }
 
             if (action ==
                     Action.PASTE_COORDS) {
 
-                return "📌 Координаты";
+                return Text.translatable("yahoostee.ui.macro_coords_label").getString();
             }
 
-            return "📍 Позиция";
+            return Text.translatable("yahoostee.ui.macro_position");
         }
 
         void execute(
