@@ -45,7 +45,7 @@ public final class YahoosteeUpdateService {
                 .build();
     }
 
-    private static void checkBuild(MinecraftClient client) {
+    private static void checkBuild(Minecraft client) {
         HTTP.sendAsync(request(LAST_BUILD), HttpResponse.BodyHandlers.ofString())
                 .thenAccept(response -> {
                     if (response.statusCode() != 200) return;
@@ -70,7 +70,7 @@ public final class YahoosteeUpdateService {
                 });
     }
 
-    private static void checkAnnouncements(MinecraftClient client) {
+    private static void checkAnnouncements(Minecraft client) {
         HTTP.sendAsync(request(ANNOUNCEMENTS), HttpResponse.BodyHandlers.ofString())
                 .thenAccept(response -> {
                     if (response.statusCode() == 404 || response.statusCode() != 200) return;
@@ -96,7 +96,7 @@ public final class YahoosteeUpdateService {
                 });
     }
 
-    private static void send(MinecraftClient client, String message) {
+    private static void send(Minecraft client, String message) {
         if (client.player != null) {
             client.player.displayClientMessage(Component.literal(message), false);
         }
