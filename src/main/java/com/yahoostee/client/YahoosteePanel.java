@@ -1,13 +1,13 @@
 package com.yahoostee.client;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.ChatScreen;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.gui.widget.ClickableWidget;
-import net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.text.Text;
-import net.minecraft.world.World;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.ChatScreen;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.Level;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -31,12 +31,12 @@ public class YahoosteePanel {
     private static final int FIXED_ROWS = 7;
 
     private static String savedCoords = "";
-    private static String currentCustomText = "";
+    private static String currentCustomComponent = "";
 
     private static final List<CustomBtn> customButtons =
             new ArrayList<>();
 
-    private static final java.util.Set<ClickableWidget> panelWidgets =
+    private static final java.util.Set<AbstractWidget> panelWidgets =
             java.util.Collections.newSetFromMap(
                     new java.util.IdentityHashMap<>()
             );
@@ -50,10 +50,10 @@ public class YahoosteePanel {
     ) {
         var focused = screen.getFocused();
 
-        return focused instanceof ClickableWidget widget
+        return focused instanceof AbstractWidget widget
                 && panelWidgets.contains(widget);
     }
-    public static boolean isPanelWidget(ClickableWidget widget) {
+    public static boolean isPanelWidget(AbstractWidget widget) {
     return panelWidgets.contains(widget);
 }
     // =========================================================
@@ -61,14 +61,14 @@ public class YahoosteePanel {
     // =========================================================
 
     private static Path getSavePath() {
-        return MinecraftClient.getInstance()
-                .runDirectory
+        return Minecraft.getInstance()
+                .gameDirectory
                 .toPath()
                 .resolve("yahoostee_nether_coords.txt");
     }
 
     private static Path getMacrosPath() {
-        return MinecraftClient.getInstance()
+        return Minecraft.getInstance()
                 .runDirectory
                 .toPath()
                 .resolve("yahoostee_macros.txt");
@@ -201,14 +201,13 @@ public class YahoosteePanel {
     // =========================================================
 
     private static void reloadScreen(
-            TextFieldWidget chatField
+            EditBox chatField
     ) {
 
         String currentChat =
-                chatField.getText();
+                chatField.getComponent();
 
-        MinecraftClient.getInstance()
-                .setScreen(
+        Minecraft.getInstance().gui.setScreen(
                         new ChatScreen(
                                 currentChat,
                                 false
@@ -220,14 +219,14 @@ public class YahoosteePanel {
     // КНОПКА БЕЗ ФОКУСА
     // =========================================================
 
-    private static ButtonWidget createButton(
-        Text text,
+    private static Button createButton(
+        Component text,
         int x,
         int y,
         int width,
         Runnable action
 ) {
-    ButtonWidget button = ButtonWidget.builder(
+    Button button = Button.builder(
             text,
             btn -> action.run()
     ).dimensions(
@@ -251,8 +250,8 @@ public class YahoosteePanel {
             ChatScreen screen,
             int screenWidth,
             int screenHeight,
-            Consumer<ClickableWidget> widgetAdder,
-            TextFieldWidget chatField
+            Consumer<AbstractWidget> widgetAdder,
+            EditBox chatField
     ) {
 
         loadFiles();
@@ -285,33 +284,33 @@ public class YahoosteePanel {
         // КАСТОМНЫЙ ТЕКСТ
         // =====================================================
 
-        TextFieldWidget customTextField =
-                new TextFieldWidget(
-                        MinecraftClient.getInstance()
+        EditBox customComponentField =
+                new EditBox(
+                        Minecraft.getInstance()
                                 .textRenderer,
                         x + SPACING,
                         currentY,
                         elemWidth,
                         ELEMENT_HEIGHT,
-                        Text.empty()
+                        Component.empty()
                 );
 
-        customTextField.setMaxLength(256);
+        customComponentField.setMaxLength(256);
 
-        customTextField.setPlaceholder(
-                Text.translatable("yahoostee.ui.custom_text")
+        customComponentField.setPlaceholder(
+                Component.translatable("yahoostee.ui.custom_text")
         );
 
-        customTextField.setText(
-                currentCustomText
+        customComponentField.setComponent(
+                currentCustomComponent
         );
 
         widgetAdder.accept(
-                customTextField
+                customComponentField
         );
 
         panelWidgets.add(
-                customTextField
+                customComponentField
         );
 
         currentY +=
@@ -321,33 +320,33 @@ public class YahoosteePanel {
         // КООРДИНАТЫ
         // =====================================================
 
-        TextFieldWidget coordsTextField =
-                new TextFieldWidget(
-                        MinecraftClient.getInstance()
+        EditBox coordsComponentField =
+                new EditBox(
+                        Minecraft.getInstance()
                                 .textRenderer,
                         x + SPACING,
                         currentY,
                         elemWidth,
                         ELEMENT_HEIGHT,
-                        Text.empty()
+                        Component.empty()
                 );
 
-        coordsTextField.setMaxLength(100);
+        coordsComponentField.setMaxLength(100);
 
-        coordsTextField.setPlaceholder(
-                Text.translatable("yahoostee.ui.coords_to_send")
+        coordsComponentField.setPlaceholder(
+                Component.translatable("yahoostee.ui.coords_to_send")
         );
 
-        coordsTextField.setText(
+        coordsComponentField.setComponent(
                 savedCoords
         );
 
         widgetAdder.accept(
-                coordsTextField
+                coordsComponentField
         );
 
         panelWidgets.add(
-                coordsTextField
+                coordsComponentField
         );
 
         currentY +=
@@ -359,7 +358,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        Text.translatable("yahoostee.ui.save_position"),
+                        Component.translatable("yahoostee.ui.save_position"),
                         x + SPACING,
                         currentY,
                         elemWidth,
@@ -368,8 +367,8 @@ public class YahoosteePanel {
                             String coords =
                                     getCoords(true);
 
-                            coordsTextField
-                                    .setText(coords);
+                            coordsComponentField
+                                    .setComponent(coords);
 
                             saveCoords(coords);
                         }
@@ -385,19 +384,19 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        Text.translatable("yahoostee.ui.paste_saved_coords"),
+                        Component.translatable("yahoostee.ui.paste_saved_coords"),
                         x + SPACING,
                         currentY,
                         buttonWidth,
                         () -> {
 
-                            if (!coordsTextField
-                                    .getText()
+                            if (!coordsComponentField
+                                    .getComponent()
                                     .isEmpty()) {
 
-                                chatField.write(
-                                        coordsTextField
-                                                .getText()
+                                chatField.insertText(
+                                        coordsComponentField
+                                                .getComponent()
                                 );
                             }
                         }
@@ -410,7 +409,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        Text.translatable("yahoostee.ui.paste_position"),
+                        Component.translatable("yahoostee.ui.paste_position"),
                         x + SPACING
                                 + buttonWidth
                                 + SPACING,
@@ -434,19 +433,19 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        Text.translatable("yahoostee.ui.paste_text_from_field"),
+                        Component.translatable("yahoostee.ui.paste_text_from_field"),
                         x + SPACING,
                         currentY,
                         elemWidth,
                         () -> {
 
-                            if (!customTextField
-                                    .getText()
+                            if (!customComponentField
+                                    .getComponent()
                                     .isEmpty()) {
 
                                 chatField.write(
-                                        customTextField
-                                                .getText()
+                                        customComponentField
+                                                .getComponent()
                                 );
                             }
                         }
@@ -462,7 +461,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        Text.translatable("yahoostee.ui.macros"),
+                        Component.translatable("yahoostee.ui.macros"),
                         x + SPACING,
                         currentY,
                         elemWidth,
@@ -484,7 +483,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        Text.translatable("yahoostee.ui.macro_text"),
+                        Component.translatable("yahoostee.ui.macro_text"),
                         x + SPACING,
                         currentY,
                         macroBtnWidth,
@@ -496,11 +495,11 @@ public class YahoosteePanel {
                             }
 
                             String payload =
-                                    customTextField
-                                            .getText();
+                                    customComponentField
+                                            .getComponent();
 
                             if (payload.isEmpty()) {
-                                payload = Text.translatable("yahoostee.ui.empty").getString();
+                                payload = Component.translatable("yahoostee.ui.empty").getString();
                             }
 
                             customButtons.add(
@@ -523,7 +522,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        Text.translatable("yahoostee.ui.macro_coords"),
+                        Component.translatable("yahoostee.ui.macro_coords"),
                         x + SPACING
                                 + macroBtnWidth
                                 + SPACING,
@@ -556,7 +555,7 @@ public class YahoosteePanel {
 
         widgetAdder.accept(
                 createButton(
-                        Text.translatable("yahoostee.ui.macro_position"),
+                        Component.translatable("yahoostee.ui.macro_position"),
                         x + SPACING
                                 + (macroBtnWidth
                                 + SPACING) * 2,
@@ -603,7 +602,7 @@ public class YahoosteePanel {
 
             widgetAdder.accept(
                     createButton(
-                            Text.literal(cb.getLabel()),
+                            Component.literal(cb.getLabel()),
                             x + SPACING,
                             currentY,
                             elemWidth - 24,
@@ -615,7 +614,7 @@ public class YahoosteePanel {
 
             widgetAdder.accept(
                     createButton(
-                            Text.literal("✕"),
+                            Component.literal("✕"),
                             x + SPACING
                                     + elemWidth
                                     - 24,
@@ -651,7 +650,7 @@ public class YahoosteePanel {
     // =========================================================
 
     public static void drawBackground(
-            DrawContext context,
+            GuiGraphics context,
             int screenWidth,
             int screenHeight
     ) {
@@ -729,8 +728,8 @@ public class YahoosteePanel {
             boolean divideIfOverworld
     ) {
 
-        MinecraftClient client =
-                MinecraftClient.getInstance();
+        Minecraft client =
+                Minecraft.getInstance();
 
         if (client.player == null
                 || client.world == null) {
@@ -748,8 +747,8 @@ public class YahoosteePanel {
                 client.player.getBlockZ();
 
         boolean isNether =
-                client.world.getRegistryKey()
-                        == World.NETHER;
+                client.level.dimension()
+                        == Level.NETHER;
 
         if (divideIfOverworld
                 && !isNether) {
@@ -772,11 +771,11 @@ public class YahoosteePanel {
         ),
 
         PASTE_COORDS(
-                Text.translatable("yahoostee.ui.paste_saved_coords").getString()
+                Component.translatable("yahoostee.ui.paste_saved_coords").getString()
         ),
 
         PASTE_POS(
-                Text.translatable("yahoostee.ui.paste_position").getString()
+                Component.translatable("yahoostee.ui.paste_position").getString()
         );
 
         final String displayName;
@@ -812,20 +811,20 @@ public class YahoosteePanel {
                             + "...";
                 }
 
-                return Text.translatable("yahoostee.ui.macro_text_label", t).getString();
+                return Component.translatable("yahoostee.ui.macro_text_label", t).getString();
             }
 
             if (action ==
                     Action.PASTE_COORDS) {
 
-                return Text.translatable("yahoostee.ui.macro_coords_label").getString();
+                return Component.translatable("yahoostee.ui.macro_coords_label").getString();
             }
 
-            return Text.translatable("yahoostee.ui.macro_position").getString();
+            return Component.translatable("yahoostee.ui.macro_position").getString();
         }
 
         void execute(
-                TextFieldWidget chatField
+                EditBox chatField
         ) {
 
             switch (action) {
