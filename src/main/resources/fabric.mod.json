@@ -3,26 +3,19 @@
   "id": "yahoostee",
   "name": "Yahoostee",
   "version": "${version}",
-  "description": "Yahoostee (yahoo paste) - помощник для вставки координат и остальной фигни для комфортной игры в ваниллу.",
-  "authors": [
-    "RCAT_legend"
-  ],
+  "description": "Yahoostee — помощник для вставки координат и комфортной игры.",
+  "authors": ["RCAT_legend"],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
-    "client": [
-      "com.yahoostee.client.YahoosteeClient"
-    ]
+    "client": ["com.yahoostee.client.YahoosteeClient"]
   },
-  "mixins": [
-    "yahoostee.mixins.json"
-  ],
+  "mixins": ["yahoostee.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "~1.21.11",
-    "java": ">=21",
-    "fabric-api": "*"
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": ">=0.161.2"
   },
-  "badges": [ "client" ],
   "icon": "yahoostee.jpg"
 }
