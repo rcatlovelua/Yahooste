@@ -98,7 +98,7 @@ public final class YahoosteeUpdateService {
 
     private static void send(Minecraft client, String message) {
         if (client.player != null) {
-            client.player.displayClientMessage(Component.literal(message), false);
+            client.player.sendSystemMessage(Component.literal(message));
         }
     }
 }
