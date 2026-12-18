@@ -1,0 +1,40 @@
+
+name: Build Yahoostee
+
+on:
+  push:
+    branches: [fabric, release/1.2]
+  pull_request:
+    branches: [fabric]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build mod
+        run: chmod +x ./gradlew && ./gradlew build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yahoostee-1.2
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
