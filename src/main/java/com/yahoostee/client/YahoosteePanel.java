@@ -607,7 +607,7 @@ public class YahoosteePanel {
 
             widgetAdder.accept(
                     createButton(
-                            cb.getLabel(),
+                            Text.literal(cb.getLabel()),
                             x + SPACING,
                             currentY,
                             elemWidth - 24,
@@ -619,7 +619,7 @@ public class YahoosteePanel {
 
             widgetAdder.accept(
                     createButton(
-                            "✕",
+                            Text.literal("✕"),
                             x + SPACING
                                     + elemWidth
                                     - 24,
