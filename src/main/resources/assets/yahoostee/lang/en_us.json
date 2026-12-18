@@ -1,0 +1,18 @@
+{
+  "yahoostee.ui.custom_text": "Custom text...",
+  "yahoostee.ui.coords_to_send": "Coordinates to paste...",
+  "yahoostee.ui.save_position": "Save position",
+  "yahoostee.ui.paste_saved_coords": "Paste saved coords",
+  "yahoostee.ui.paste_position": "Paste current position",
+  "yahoostee.ui.paste_text_from_field": "Paste text from field",
+  "yahoostee.ui.macros": "═══════ Macros ═══════",
+  "yahoostee.ui.macro_text": "📝 Text",
+  "yahoostee.ui.macro_coords": "📌 Coords",
+  "yahoostee.ui.macro_position": "📍 Position",
+  "yahoostee.ui.macro_text_label": "📝 %s",
+  "yahoostee.ui.macro_coords_label": "📌 Coordinates",
+  "yahoostee.ui.macro_position_label": "📍 Position",
+  "yahoostee.ui.empty": "Empty",
+  "yahoostee.message.update_available": "§e[Yahoostee] A new version is available! §fBuild %s §7(yours: %s) §8— wondayss.fun/yahoostee",
+  "yahoostee.message.announcement": "§6[Yahoostee] §eWondayss announcement:"
+}
