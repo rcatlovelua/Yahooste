@@ -41,6 +41,11 @@ public class YahoosteePanel {
                     new java.util.IdentityHashMap<>()
             );
 
+    private static final java.util.Set<AbstractWidget> panelButtons =
+            java.util.Collections.newSetFromMap(
+                    new java.util.IdentityHashMap<>()
+            );
+
     // =========================================================
     // ФОКУС
     // =========================================================
@@ -237,6 +242,7 @@ public class YahoosteePanel {
     ).build();
 
     button.setFocused(false);
+    panelButtons.add(button);
 
     return button;
 }
@@ -257,6 +263,7 @@ public class YahoosteePanel {
         loadFiles();
 
         panelWidgets.clear();
+        panelButtons.clear();
 
         int panelHeight =
                 getPanelHeight();
