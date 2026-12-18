@@ -1,7 +1,7 @@
 package com.yahoostee.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -650,7 +650,7 @@ public class YahoosteePanel {
     // =========================================================
 
     public static void drawBackground(
-            GuiGraphics context,
+            GuiGraphicsExtractor context,
             int screenWidth,
             int screenHeight
     ) {
