@@ -14,6 +14,11 @@ on:
 permissions:
   contents: read
 
+# Avoid several builds for the same branch downloading dependencies at once.
+concurrency:
+  group: yahoostee-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build mod
@@ -33,8 +38,26 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Build with Gradle
-        run: ./gradlew clean build --no-daemon
+      # Maven repositories can temporarily answer HTTP 429 when too many
+      # workflow runs resolve the same dependencies at the same time.
+      - name: Build with Gradle (retry transient repository errors)
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt ${attempt}/3"
+            if ./gradlew clean build --no-daemon --max-workers=2; then
+              exit 0
+            fi
+
+            if [ "${attempt}" -lt 3 ]; then
+              delay=$((attempt * 30))
+              echo "Build failed; retrying in ${delay}s..."
+              sleep "${delay}"
+            fi
+          done
+
+          echo "Gradle build failed after 3 attempts."
+          exit 1
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
