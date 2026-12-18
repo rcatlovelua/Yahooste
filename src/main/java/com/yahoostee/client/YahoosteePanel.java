@@ -299,9 +299,7 @@ public class YahoosteePanel {
         customTextField.setMaxLength(256);
 
         customTextField.setPlaceholder(
-                Text.literal(
-                        Text.translatable("yahoostee.ui.custom_text")
-                )
+                Text.translatable("yahoostee.ui.custom_text")
         );
 
         customTextField.setText(
@@ -337,9 +335,7 @@ public class YahoosteePanel {
         coordsTextField.setMaxLength(100);
 
         coordsTextField.setPlaceholder(
-                Text.literal(
-                        Text.translatable("yahoostee.ui.coords_to_send")
-                )
+                Text.translatable("yahoostee.ui.coords_to_send")
         );
 
         coordsTextField.setText(
@@ -776,11 +772,11 @@ public class YahoosteePanel {
         ),
 
         PASTE_COORDS(
-                Text.translatable("yahoostee.ui.paste_saved_coords")
+                Text.translatable("yahoostee.ui.paste_saved_coords").getString()
         ),
 
         PASTE_POS(
-                Text.translatable("yahoostee.ui.paste_position")
+                Text.translatable("yahoostee.ui.paste_position").getString()
         );
 
         final String displayName;
@@ -825,7 +821,7 @@ public class YahoosteePanel {
                 return Text.translatable("yahoostee.ui.macro_coords_label").getString();
             }
 
-            return Text.translatable("yahoostee.ui.macro_position");
+            return Text.translatable("yahoostee.ui.macro_position").getString();
         }
 
         void execute(
