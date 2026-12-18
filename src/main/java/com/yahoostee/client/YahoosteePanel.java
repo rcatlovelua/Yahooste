@@ -41,6 +41,11 @@ public class YahoosteePanel {
                     new java.util.IdentityHashMap<>()
             );
 
+    private static final java.util.Set<ClickableWidget> panelButtons =
+            java.util.Collections.newSetFromMap(
+                    new java.util.IdentityHashMap<>()
+            );
+
     // =========================================================
     // ФОКУС
     // =========================================================
@@ -54,8 +59,12 @@ public class YahoosteePanel {
                 && panelWidgets.contains(widget);
     }
     public static boolean isPanelWidget(ClickableWidget widget) {
-    return panelWidgets.contains(widget);
-}
+        return panelWidgets.contains(widget);
+    }
+
+    public static boolean isPanelButton(ClickableWidget widget) {
+        return panelButtons.contains(widget);
+    }
     // =========================================================
     // ФАЙЛЫ
     // =========================================================
@@ -238,6 +247,7 @@ public class YahoosteePanel {
     ).build();
 
     button.setFocused(false);
+    panelButtons.add(button);
 
     return button;
 }
@@ -258,6 +268,7 @@ public class YahoosteePanel {
         loadFiles();
 
         panelWidgets.clear();
+        panelButtons.clear();
 
         int panelHeight =
                 getPanelHeight();
