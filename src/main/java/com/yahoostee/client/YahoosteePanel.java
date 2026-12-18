@@ -169,7 +169,7 @@ public class YahoosteePanel {
                 );
             }
 
-            Files.insertText(
+            Files.write(
                     getMacrosPath(),
                     lines
             );
@@ -207,7 +207,7 @@ public class YahoosteePanel {
         String currentChat =
                 chatField.getValue();
 
-        Minecraft.getInstance().gui.setScreenAndShow(
+        Minecraft.getInstance().gui.setScreen(
                         new ChatScreen(
                                 currentChat,
                                 false
