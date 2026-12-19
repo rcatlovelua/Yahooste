@@ -663,11 +663,9 @@ public class YahoosteePanel {
         int panelHeight =
                 getPanelHeight();
 
-        int x = clampX(screenWidth,
-                screenWidth - PANEL_WIDTH - MARGIN_RIGHT + panelOffsetX);
+        int x = screenWidth - PANEL_WIDTH - MARGIN_RIGHT;
 
-        int y = clampY(screenHeight, panelHeight,
-                screenHeight - MARGIN_BOTTOM - panelHeight + panelOffsetY);
+        int y = screenHeight - MARGIN_BOTTOM - panelHeight;
 
         context.fill(
                 x,
@@ -714,71 +712,6 @@ public class YahoosteePanel {
 
     }
 
-    private static int clampX(int screenWidth, int value) {
-        return Math.max(0, Math.min(value, Math.max(0, screenWidth - PANEL_WIDTH)));
-    }
-
-    private static int clampY(int screenHeight, int panelHeight, int value) {
-        return Math.max(0, Math.min(value, Math.max(0, screenHeight - panelHeight)));
-    }
-
-    public static boolean mouseClicked(double mouseX, double mouseY, int button,
-                                       int screenWidth, int screenHeight) {
-        if (button != 0) return false;
-        int panelHeight = getPanelHeight();
-        int x = clampX(screenWidth,
-                screenWidth - PANEL_WIDTH - MARGIN_RIGHT + panelOffsetX);
-        int y = clampY(screenHeight, panelHeight,
-                screenHeight - MARGIN_BOTTOM - panelHeight + panelOffsetY);
-        if (mouseX < x || mouseX > x + PANEL_WIDTH
-                || mouseY < y || mouseY > y + HEADER_HEIGHT) return false;
-        dragging = true;
-        dragLastX = mouseX;
-        dragLastY = mouseY;
-        return true;
-    }
-
-    public static boolean mouseDragged(double mouseX, double mouseY,
-                                       int screenWidth, int screenHeight) {
-        if (!dragging) return false;
-        int dx = (int) Math.round(mouseX - dragLastX);
-        int dy = (int) Math.round(mouseY - dragLastY);
-        dragLastX = mouseX;
-        dragLastY = mouseY;
-        if (dx == 0 && dy == 0) return true;
-
-        int panelHeight = getPanelHeight();
-        int oldX = clampX(screenWidth,
-                screenWidth - PANEL_WIDTH - MARGIN_RIGHT + panelOffsetX);
-        int oldY = clampY(screenHeight, panelHeight,
-                screenHeight - MARGIN_BOTTOM - panelHeight + panelOffsetY);
-        int newX = clampX(screenWidth, oldX + dx);
-        int newY = clampY(screenHeight, panelHeight, oldY + dy);
-        dx = newX - oldX;
-        dy = newY - oldY;
-        panelOffsetX += dx;
-        panelOffsetY += dy;
-
-        for (var widget : panelWidgets) {
-            widget.setPosition(widget.getX() + dx, widget.getY() + dy);
-        }
-        for (var widget : panelButtons) {
-            widget.setPosition(widget.getX() + dx, widget.getY() + dy);
-        }
-        return true;
-    }
-
-    public static void mouseReleased() {
-        if (!dragging) return;
-        dragging = false;
-        try {
-            Files.writeString(getPanelPositionPath(), panelOffsetX + "," + panelOffsetY);
-        } catch (Exception e) {
-            LOGGER.warning("YahoosteePanel: ошибка сохранения позиции панели: " + e.getMessage());
-        }
-    }
-
-    // =========================================================
     // КООРДИНАТЫ
     // =========================================================
 
