@@ -19,7 +19,6 @@ Install and go—zero complex configurations required.
 
 ---
 
-> **Note:** This mod is only tested locally and strictly on **Fabric 1.21.11**. Compatibility with other versions is rarely tested (or uploaded purely on luck).
 > 
 > Developed purely as a hobby in my free time, so frequent updates or long-term support are not guaranteed.
 >
@@ -54,7 +53,6 @@ The menu automatically appears in the **bottom-right corner** of your screen whe
 
 ---
 
-> Мод тестируется только на моем компе и строго на версии **Fabric 1.21.11**. Все остальные версии практически не тестируются (или вообще выкладываются на удачу).
 >
 > Делаю это чисто от скуки в свободное время, поэтому частая поддержка не гарантируется.
 > 
