@@ -13,12 +13,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class PanelButtonFocusMixin {
 
     @Inject(method = "nextFocusPath", at = @At("HEAD"), cancellable = true)
-    private void yahoostee$excludePanelButtonsFromKeyboardNavigation(
-            FocusNavigationEvent event,
-            CallbackInfoReturnable<ComponentPath> cir
-    ) {
-        if (YahoosteePanel.isPanelButton((AbstractWidget) (Object) this)) {
-            cir.setReturnValue(null);
-        }
+private void yahoostee$excludePanelFromArrowNavigation(
+        FocusNavigationEvent event,
+        CallbackInfoReturnable<ComponentPath> cir
+) {
+    if (event instanceof FocusNavigationEvent.ArrowNavigation
+            && YahoosteePanel.isPanelWidget((AbstractWidget) (Object) this)) {
+        cir.setReturnValue(null);
     }
+}
 }
