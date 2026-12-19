@@ -62,7 +62,7 @@ jobs:
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Yahoostee-1.2-Minecraft-26.2
-          path: build/libs/yahoostee-1.2-mc26.2.jar
+          name: Yahoostee-1.3-Minecraft-26.2
+          path: build/libs/yahoostee-1.3-mc26.2.jar
           if-no-files-found: error
           retention-days: 30
