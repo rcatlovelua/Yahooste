@@ -16,13 +16,11 @@
   <a href="#features">Features</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#usage">Usage</a> ·
-  <a href="#languages">Languages</a> ·
-  <a href="#supported-versions">Versions</a>
+  <a href="#supported-versions">Supported versions</a>
 </p>
 
----
-
-## English
+<details open>
+<summary><b>🇬🇧 English Description</b></summary>
 
 Yahoostee is a small client-side Minecraft mod that adds a convenient panel to the in-game chat. It helps you paste frequently used messages and coordinates without typing them again and again.
 
@@ -90,9 +88,10 @@ The 26.2 build is maintained in a separate branch. Make sure to download the JAR
   <img width="100%" alt="Yahoostee chat panel" src="https://github.com/rcatlovelua/Yahooste/blob/main/.not-for-mod-srcc/image.png?raw=true">
 </p>
 
----
+</details>
 
-## Русский
+<details>
+<summary><b>🇷🇺 Описание на русском</b></summary>
 
 Yahoostee — небольшой клиентский мод для Minecraft, который добавляет удобную панель в игровой чат. С его помощью можно быстро вставлять часто используемый текст и координаты, не набирая их каждый раз вручную.
 
@@ -160,6 +159,8 @@ Yahoostee **не отправляет сообщения автоматичес�
   <img width="100%" alt="Панель Yahoostee в чате Minecraft" src="https://github.com/rcatlovelua/Yahooste/blob/main/.not-for-mod-srcc/image.png?raw=true">
 </p>
 
+</details>
+
 ---
 
 ## Project notes
@@ -170,3 +171,6 @@ Yahoostee is a hobby project. Contributions, bug reports and suggestions are wel
 - Website and announcements: https://wondayss.fun/yahoostee
 
 *The name Yahoostee is a mix of “Yahoo” and “Paste”.*
+
+> [!CAUTION]
+> Dear Modrinth moderators: the source code for the Minecraft 26.2 port is maintained in a separate branch.
