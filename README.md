@@ -168,9 +168,6 @@ Yahoostee **не отправляет сообщения автоматичес�
 Yahoostee is a hobby project. Contributions, bug reports and suggestions are welcome.
 
 - Repository: https://github.com/rcatlovelua/Yahooste
-- Website and announcements: https://wondayss.fun/yahoostee
+- Website that pings for announcements or new updates: https://wondayss.fun/yahoostee
 
 *The name Yahoostee is a mix of “Yahoo” and “Paste”.*
-
-> [!CAUTION]
-> Dear Modrinth moderators: the source code for the Minecraft 26.2 port is maintained in a separate branch.
