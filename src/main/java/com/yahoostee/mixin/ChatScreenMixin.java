@@ -6,7 +6,6 @@ import net.minecraft.client.gui.screen.ChatScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.text.Text;
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -34,24 +33,6 @@ public abstract class ChatScreenMixin extends Screen {
         );
 
         this.setFocused(this.chatField);
-    }
-
-    @Inject(method = "keyPressed", at = @At("HEAD"))
-    private void yahoostee$keepKeyboardOnChatInput(
-            int keyCode,
-            int scanCode,
-            int modifiers,
-            CallbackInfo ci
-    ) {
-        if (this.chatField != null && (
-                keyCode == GLFW.GLFW_KEY_TAB
-                || keyCode == GLFW.GLFW_KEY_LEFT
-                || keyCode == GLFW.GLFW_KEY_RIGHT
-                || keyCode == GLFW.GLFW_KEY_UP
-                || keyCode == GLFW.GLFW_KEY_DOWN
-        )) {
-            this.setFocused(this.chatField);
-        }
     }
 
     @Inject(method = "render", at = @At("HEAD"))
