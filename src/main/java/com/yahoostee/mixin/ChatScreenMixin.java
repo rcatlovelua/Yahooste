@@ -33,20 +33,23 @@ public abstract class ChatScreenMixin extends Screen {
                 this.input
         );
 
-        // Keep the chat input as the initial keyboard target.
         this.setFocused(this.input);
     }
 
     @Inject(method = "keyPressed", at = @At("HEAD"))
-    private void yahoostee$restoreChatFocusForTab(
+    private void yahoostee$keepKeyboardOnChatInput(
             int keyCode,
             int scanCode,
             int modifiers,
             CallbackInfo ci
     ) {
-        // Panel buttons are mouse controls; Tab should belong to chat
-        // completion, not Screen's keyboard focus traversal.
-        if (keyCode == GLFW.GLFW_KEY_TAB && this.input != null) {
+        if (this.input != null && (
+                keyCode == GLFW.GLFW_KEY_TAB
+                || keyCode == GLFW.GLFW_KEY_LEFT
+                || keyCode == GLFW.GLFW_KEY_RIGHT
+                || keyCode == GLFW.GLFW_KEY_UP
+                || keyCode == GLFW.GLFW_KEY_DOWN
+        )) {
             this.setFocused(this.input);
         }
     }
