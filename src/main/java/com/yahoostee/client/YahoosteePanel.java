@@ -750,7 +750,7 @@ public class YahoosteePanel {
                 0xFF202820
         );
 
-        context.drawText(Minecraft.getInstance().font,
+        context.text(Minecraft.getInstance().font,
                 Component.literal("YAHOOSTEE  •  DRAG"),
                 x + 8, y + 5, 0xFF8FE39A, false);
     }
