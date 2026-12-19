@@ -3,7 +3,7 @@
 <p align="center">
   <img width="180" alt="Yahoostee logo" src="https://raw.githubusercontent.com/rcatlovelua/Yahooste/refs/heads/main/.not-for-mod-srcc/Yahoostee.png">
 </p>
-
+---
 <p align="center">
   <img width="100%" alt="Yahoostee banner" src="https://raw.githubusercontent.com/rcatlovelua/Yahooste/refs/heads/main/.not-for-mod-srcc/banner.png">
 </p>
