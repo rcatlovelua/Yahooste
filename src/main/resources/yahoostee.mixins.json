@@ -2,7 +2,7 @@
   "required": true,
   "package": "com.yahoostee.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["ChatScreenMixin", "PanelButtonFocusMixin"],
+  "client": ["ChatScreenMixin", "PanelButtonFocusMixin", "ScreenPanelMouseMixin"],
   "injectors": {
     "defaultRequire": 1
   }
