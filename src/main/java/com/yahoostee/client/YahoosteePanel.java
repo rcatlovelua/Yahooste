@@ -27,6 +27,14 @@ public class YahoosteePanel {
     private static final int MARGIN_RIGHT = 6;
     private static final int MARGIN_BOTTOM = 90;
 
+    private static final int HEADER_HEIGHT = 18;
+    private static int panelOffsetX = 0;
+    private static int panelOffsetY = 0;
+    private static boolean dragging = false;
+    private static double dragLastX;
+    private static double dragLastY;
+
+
     private static final int MAX_MACROS = 5;
     private static final int FIXED_ROWS = 7;
 
@@ -76,6 +84,12 @@ public class YahoosteePanel {
                 .resolve("yahoostee_nether_coords.txt");
     }
 
+    private static Path getPanelPositionPath() {
+        return Minecraft.getInstance()
+                .gameDirectory.toPath()
+                .resolve("yahoostee_panel_position.txt");
+    }
+
     private static Path getMacrosPath() {
         return Minecraft.getInstance()
                 .gameDirectory
@@ -96,6 +110,20 @@ public class YahoosteePanel {
             if (Files.exists(coordsPath)) {
                 savedCoords =
                         Files.readString(coordsPath).trim();
+            }
+
+            Path panelPath = getPanelPositionPath();
+            if (Files.exists(panelPath)) {
+                String[] position = Files.readString(panelPath).trim().split(",", 2);
+                if (position.length == 2) {
+                    try {
+                        panelOffsetX = Integer.parseInt(position[0].trim());
+                        panelOffsetY = Integer.parseInt(position[1].trim());
+                    } catch (NumberFormatException ignored) {
+                        panelOffsetX = 0;
+                        panelOffsetY = 0;
+                    }
+                }
             }
 
             customButtons.clear();
@@ -272,15 +300,11 @@ public class YahoosteePanel {
         int panelHeight =
                 getPanelHeight();
 
-        int x =
-                screenWidth
-                        - PANEL_WIDTH
-                        - MARGIN_RIGHT;
+        int x = clampX(screenWidth,
+                screenWidth - PANEL_WIDTH - MARGIN_RIGHT + panelOffsetX);
 
-        int y =
-                screenHeight
-                        - MARGIN_BOTTOM
-                        - panelHeight;
+        int y = clampY(screenHeight, panelHeight,
+                screenHeight - MARGIN_BOTTOM - panelHeight + panelOffsetY);
 
         int currentY =
                 y + SPACING;
@@ -669,15 +693,11 @@ public class YahoosteePanel {
         int panelHeight =
                 getPanelHeight();
 
-        int x =
-                screenWidth
-                        - PANEL_WIDTH
-                        - MARGIN_RIGHT;
+        int x = clampX(screenWidth,
+                screenWidth - PANEL_WIDTH - MARGIN_RIGHT + panelOffsetX);
 
-        int y =
-                screenHeight
-                        - MARGIN_BOTTOM
-                        - panelHeight;
+        int y = clampY(screenHeight, panelHeight,
+                screenHeight - MARGIN_BOTTOM - panelHeight + panelOffsetY);
 
         context.fill(
                 x,
@@ -726,9 +746,77 @@ public class YahoosteePanel {
                 x + 1,
                 y + 1,
                 x + PANEL_WIDTH - 1,
-                y + 2,
-                0x33222222
+                y + HEADER_HEIGHT,
+                0xFF202820
         );
+
+        context.drawText(Minecraft.getInstance().font,
+                Component.literal("YAHOOSTEE  •  DRAG"),
+                x + 8, y + 5, 0xFF8FE39A, false);
+    }
+
+    private static int clampX(int screenWidth, int value) {
+        return Math.max(0, Math.min(value, Math.max(0, screenWidth - PANEL_WIDTH)));
+    }
+
+    private static int clampY(int screenHeight, int panelHeight, int value) {
+        return Math.max(0, Math.min(value, Math.max(0, screenHeight - panelHeight)));
+    }
+
+    public static boolean mouseClicked(double mouseX, double mouseY, int button,
+                                       int screenWidth, int screenHeight) {
+        if (button != 0) return false;
+        int panelHeight = getPanelHeight();
+        int x = clampX(screenWidth,
+                screenWidth - PANEL_WIDTH - MARGIN_RIGHT + panelOffsetX);
+        int y = clampY(screenHeight, panelHeight,
+                screenHeight - MARGIN_BOTTOM - panelHeight + panelOffsetY);
+        if (mouseX < x || mouseX > x + PANEL_WIDTH
+                || mouseY < y || mouseY > y + HEADER_HEIGHT) return false;
+        dragging = true;
+        dragLastX = mouseX;
+        dragLastY = mouseY;
+        return true;
+    }
+
+    public static boolean mouseDragged(double mouseX, double mouseY,
+                                       int screenWidth, int screenHeight) {
+        if (!dragging) return false;
+        int dx = (int) Math.round(mouseX - dragLastX);
+        int dy = (int) Math.round(mouseY - dragLastY);
+        dragLastX = mouseX;
+        dragLastY = mouseY;
+        if (dx == 0 && dy == 0) return true;
+
+        int panelHeight = getPanelHeight();
+        int oldX = clampX(screenWidth,
+                screenWidth - PANEL_WIDTH - MARGIN_RIGHT + panelOffsetX);
+        int oldY = clampY(screenHeight, panelHeight,
+                screenHeight - MARGIN_BOTTOM - panelHeight + panelOffsetY);
+        int newX = clampX(screenWidth, oldX + dx);
+        int newY = clampY(screenHeight, panelHeight, oldY + dy);
+        dx = newX - oldX;
+        dy = newY - oldY;
+        panelOffsetX += dx;
+        panelOffsetY += dy;
+
+        for (var widget : panelWidgets) {
+            widget.setPosition(widget.getX() + dx, widget.getY() + dy);
+        }
+        for (var widget : panelButtons) {
+            widget.setPosition(widget.getX() + dx, widget.getY() + dy);
+        }
+        return true;
+    }
+
+    public static void mouseReleased() {
+        if (!dragging) return;
+        dragging = false;
+        try {
+            Files.writeString(getPanelPositionPath(), panelOffsetX + "," + panelOffsetY);
+        } catch (Exception e) {
+            LOGGER.warning("YahoosteePanel: ошибка сохранения позиции панели: " + e.getMessage());
+        }
     }
 
     // =========================================================
