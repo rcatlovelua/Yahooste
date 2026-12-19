@@ -27,14 +27,6 @@ public class YahoosteePanel {
     private static final int MARGIN_RIGHT = 6;
     private static final int MARGIN_BOTTOM = 90;
 
-    private static final int HEADER_HEIGHT = 18;
-    private static int panelOffsetX = 0;
-    private static int panelOffsetY = 0;
-    private static boolean dragging = false;
-    private static double dragLastX;
-    private static double dragLastY;
-
-
     private static final int MAX_MACROS = 5;
     private static final int FIXED_ROWS = 7;
 
@@ -84,12 +76,6 @@ public class YahoosteePanel {
                 .resolve("yahoostee_nether_coords.txt");
     }
 
-    private static Path getPanelPositionPath() {
-        return MinecraftClient.getInstance()
-                .runDirectory.toPath()
-                .resolve("yahoostee_panel_position.txt");
-    }
-
     private static Path getMacrosPath() {
         return MinecraftClient.getInstance()
                 .runDirectory
@@ -110,20 +96,6 @@ public class YahoosteePanel {
             if (Files.exists(coordsPath)) {
                 savedCoords =
                         Files.readString(coordsPath).trim();
-            }
-
-            Path panelPath = getPanelPositionPath();
-            if (Files.exists(panelPath)) {
-                String[] position = Files.readString(panelPath).trim().split(",", 2);
-                if (position.length == 2) {
-                    try {
-                        panelOffsetX = Integer.parseInt(position[0].trim());
-                        panelOffsetY = Integer.parseInt(position[1].trim());
-                    } catch (NumberFormatException ignored) {
-                        panelOffsetX = 0;
-                        panelOffsetY = 0;
-                    }
-                }
             }
 
             customButtons.clear();
@@ -301,11 +273,9 @@ public class YahoosteePanel {
         int panelHeight =
                 getPanelHeight();
 
-        int x = clampX(screenWidth,
-                screenWidth - PANEL_WIDTH - MARGIN_RIGHT + panelOffsetX);
+        int x = screenWidth - PANEL_WIDTH - MARGIN_RIGHT;
 
-        int y = clampY(screenHeight, panelHeight,
-                screenHeight - MARGIN_BOTTOM - panelHeight + panelOffsetY);
+        int y = screenHeight - MARGIN_BOTTOM - panelHeight;
 
         int currentY =
                 y + SPACING;
@@ -743,17 +713,6 @@ public class YahoosteePanel {
                 borderColor
         );
 
-        context.fill(
-                x + 1,
-                y + 1,
-                x + PANEL_WIDTH - 1,
-                y + HEADER_HEIGHT,
-                0xFF202820
-        );
-
-        context.drawText(MinecraftClient.getInstance().textRenderer,
-                Text.literal("YAHOOSTEE  •  DRAG"),
-                x + 8, y + 5, 0xFF8FE39A, false);
     }
 
     private static int clampX(int screenWidth, int value) {
